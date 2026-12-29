@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.png">
+<title>Kerks Publication | Daniel Asamoah</title>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#872a2a;--deep:#62101f;--blue:#3a4eae;--gold:#f5c542;--grey:#f2f2f2;--ink:#121212}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 'Source Sans 3',sans-serif;text-align:center}
+h1,h2{font-family:Forum,serif;line-height:1.15}
+.bar{padding:12px;color:#fff;background:#000;letter-spacing:.06em}
+.bar.m{background:var(--maroon)}.bar.u{background:var(--blue);display:block}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:12px;background:#fff;position:sticky;top:0;border-bottom:1px solid #ddd}
+nav a{color:var(--ink);text-decoration:none}
+.logo{width:100%;font:600 22px Forum,serif;color:var(--maroon)}
+.hero{background:var(--deep);color:#fff;padding:56px 20px}
+h1{font-size:clamp(40px,12vw,72px);margin:0 0 16px}
+.hero p{display:inline-block;background:var(--gold);color:var(--deep);font-weight:700;padding:10px 16px;border-radius:10px;transform:rotate(-2deg)}
+section{max-width:760px;margin:auto;padding:40px 20px}
+section:nth-of-type(odd){background:var(--grey)}
+a.btn,button{display:inline-block;background:var(--maroon);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:400 16px 'Source Sans 3',sans-serif;text-decoration:none;cursor:pointer}
+input{font:inherit;padding:10px 14px;border:1px solid #888;border-radius:10px;min-width:0;flex:1}
+form{display:flex;gap:8px}
+.cover{width:160px;height:230px;margin:auto;background:var(--deep);color:var(--gold);padding:24px 14px;font:600 22px/1.2 Forum,serif;border-radius:4px 10px 10px 4px}
+#quiz button{display:block;width:100%;margin:8px 0}
+#log{max-height:220px;overflow:auto}
+.chat{position:fixed;right:16px;bottom:16px;background:#444;color:#fff;padding:12px 20px;border-radius:14px;text-decoration:none}
+footer{background:#000;color:#fff;padding:32px 20px 90px}
+.pic{display:block;width:200px;max-width:100%;margin:0 auto 16px;border-radius:10px}
+#shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+
+:root{--maroon:#111;--deep:#111;--gold:#f6e2d6;--grey:#fbf6f2}
+body{background:#fff}
+nav{background:#f6e2d6;border:0;text-transform:uppercase;font-size:14px;z-index:5}
+.hero{background:#f6e2d6;color:#111;padding:24px 20px 0}
+.hero h1{font:400 clamp(48px,15vw,104px)/.95 Forum,serif;text-transform:uppercase;color:#111;margin:0 0 16px}
+.hero img{display:block;margin:20px auto 0;width:100%;max-width:380px;border-radius:200px 200px 0 0}
+a.btn,button{background:#111;border-radius:30px}
+.dark{background:#000;color:#fff;padding:44px 20px}
+.dark h2{font-size:clamp(40px,12vw,72px);margin:0}
+.dark a.btn{background:#fff;color:#111}
+.strip{display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px 24px;background:#f4f4f4;padding:12px;text-transform:uppercase;font-size:14px}
+h2{font-weight:400;font-size:36px}
+.cover{background:#8a3b12;color:#fff}
+
+body{background:#fffdf5}
+nav{background:#0d0d12}nav a,.logo{color:#ffd60a}
+.hero{background:linear-gradient(160deg,#ffe866,#ffc300 55%,#ff9500)}
+.dark{background:linear-gradient(160deg,#0d0d12,#1b1f4b)}
+.dark h2{color:#ffd60a}.dark a.btn{background:#ffd60a;color:#0d0d12}
+.strip{background:#ffd60a;color:#0d0d12;font-weight:700}
+section{border:0}section:nth-of-type(odd){background:#fff4c2}
+h2{color:#1b1f4b}.dark h2{color:#ffd60a}
+a.btn,button{background:#1b1f4b;font-weight:700}
+footer{background:#0d0d12}footer a.btn{background:#ffd60a;color:#0d0d12}
+.chat{background:#128c4a}
+</style>
+</head>
+<body>
+<nav><span class="logo"><img src="logo.png" alt="" height="44"> Kerks Publication</span><a href="#home">Home</a><a href="#about">About</a><a href="#books">Books</a><a href="#data">Data</a><a href="#bible">Bible</a><a href="#quiz">Quiz</a><a href="#chat">Ask</a></nav>
+<div class="hero" id="home"><h1>Daniel<br>Asamoah</h1><a class="btn" href="#about">Discover my journey</a><img src="author.jpg" alt="Daniel Asamoah"></div>
+<div class="dark"><img src="mockup.jpg" alt="The Word And You, front and back covers" style="width:100%;max-width:640px;border-radius:12px"><h2>The Word And You</h2><p>The Hidden Truth Within</p><img src="books.jpg" alt="The Word And You, front and back" style="width:100%;max-width:640px;border-radius:10px"><p>What if the most powerful truth in the universe is already speaking through you?</p><a class="btn" href="#books">Order the book</a></div>
+<div class="strip"><span>Coming soon</span><span>Kerks Publication</span><span>Daily message</span><span>Bible search</span></div>
+<section><h2>Daily message</h2><p id="daily"></p></section>
+
+<section id="books"><h2>Featured books</h2><div id="shelf"></div><p>What if the most powerful truth in the universe is already speaking through you? Discover how your voice, thoughts and faith shape your reality.</p><p>Tap the button to order. We arrange payment and send your book on WhatsApp.</p></section>
+
+<section id="bible"><h2>Search the Bible (KJV)</h2>
+<form id="bf"><input id="ref" value="John 3:16" aria-label="Book, chapter and verse"><button>Search</button></form>
+<p>Type a verse (John 3:16) or a whole chapter (Psalm 23).</p>
+<div id="verses" aria-live="polite"></div></section>
+
+<section id="quiz"><h2>Bible quiz</h2><p id="q"></p><div id="opts"></div><p id="res" aria-live="polite"></p></section>
+
+<section id="data"><h2>Kerks Net data services</h2><p>Affordable data services.</p><a class="btn" href="https://wa.me/233595188632?text=Hello%2C%20I%20want%20to%20buy%20data">Order data on WhatsApp</a></section>
+<section id="about"><h2>About the author</h2><img class="pic" src="author.jpg" alt="Daniel Asamoah">
+<p><strong>Daniel Asamoah</strong>. A Christian songwriter, author, content creator and tech entrepreneur passionate about spreading the Gospel, inspiring lives, sharing knowledge, exploring technology and providing affordable data services. Faith, Creativity, Innovation and Impact!</p></section>
+
+<section id="community"><h2>Chat with us</h2><p>Book news and daily encouragement on WhatsApp.</p><a class="btn" id="wa" href="#">Chat on WhatsApp</a></section>
+
+<section id="chat"><h2>Ask questions</h2><div id="log" aria-live="polite"><p>Hello! Ask me about books, payment, downloads or WhatsApp.</p></div>
+<form id="cf"><input id="msg" aria-label="Your question" placeholder="Your question"><button>Send</button></form></section>
+
+<footer><p>Follow Daniel Asamoah</p><p><a class="btn" style="margin:4px" href="https://www.instagram.com/kerks_city" target="_blank" rel="noopener">Instagram</a><a class="btn" style="margin:4px" href="https://youtube.com/@yawtechstudios" target="_blank" rel="noopener">YouTube</a><a class="btn" style="margin:4px" href="https://www.linkedin.com/in/daniel-asamoah-07483a324" target="_blank" rel="noopener">LinkedIn</a><a class="btn" style="margin:4px" href="https://snapchat.com/t/23zPf983" target="_blank" rel="noopener">Snapchat</a><a class="btn" style="margin:4px" href="https://www.tiktok.com/@moves616" target="_blank" rel="noopener">TikTok</a></p>© 2026 Kerks Publication</footer>
+<a class="chat" href="#chat">Chat</a>
+
+<script>
+// ===== EDIT YOUR BOOKS AND LINKS HERE =====
+// cover: picture file name. Orders go to your WhatsApp.
+const ORDER_NUMBER = "233595188632";
+const BOOKS = [
+  { title: "The Word And You: The Hidden Truth Within", cover: "cover.jpg", price: "Coming soon" }
+  // To add a book, put a comma above and copy the line
+];
+const WHATSAPP_LINK = "https://wa.me/Kerks_NET?s=p";   // your WhatsApp group invite link
+// ==========================================
+const $ = id => document.getElementById(id);
+BOOKS.forEach(b => {
+  const card=document.createElement("div"), img=document.createElement("img"), name=document.createElement("p"), a=document.createElement("a");
+  img.className="pic"; img.src=b.cover; img.alt=b.title;
+  img.onerror=()=>{ const t=document.createElement("div"); t.className="cover"; t.textContent=b.title; img.replaceWith(t); };
+  name.textContent=b.title+" | "+b.price;
+  a.className="btn"; a.textContent="Order on WhatsApp";
+  a.href="https://wa.me/"+ORDER_NUMBER+"?text="+encodeURIComponent("Hello, I want to order: "+b.title);
+  card.append(img,name,a); $("shelf").append(card);
+});
+if (WHATSAPP_LINK) $("wa").href = WHATSAPP_LINK;
+
+// Type quotes from your book here, each in "quotes" with commas between
+const BOOK_MESSAGES = [
+ "What if the most powerful truth in the universe is already speaking through you? From The Word And You",
+ "The Word is active, alive, and waiting to be revealed through you. From The Word And You"
+];
+const verses = [
+ "“Thy word is a lamp unto my feet, and a light unto my path.” Psalm 119:105",
+ "“I can do all things through Christ which strengtheneth me.” Philippians 4:13",
+ "“Trust in the Lord with all thine heart; and lean not unto thine own understanding.” Proverbs 3:5",
+ "“Be strong and of a good courage; be not afraid.” Joshua 1:9"
+];
+const daily = BOOK_MESSAGES.length ? BOOK_MESSAGES : verses;
+$("daily").textContent = daily[Math.floor(Date.now()/864e5) % daily.length];
+
+function add(box, text){ const p=document.createElement("p"); p.textContent=text; box.append(p); }
+
+$("bf").onsubmit = async e => {
+  e.preventDefault();
+  const box=$("verses"); box.textContent="Searching…";
+  try {
+    const r = await fetch("https://bible-api.com/" + encodeURIComponent($("ref").value) + "?translation=kjv");
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    box.textContent=""; add(box, d.reference);
+    d.verses.forEach(v => add(box, v.verse + ". " + v.text.trim()));
+  } catch { box.textContent="Couldn’t load that passage. Check the spelling and your internet, then try again."; }
+};
+
+const quiz=[["Who built the ark?",["Noah","Moses","David"],0],
+ ["Where was Jesus born?",["Nazareth","Bethlehem","Jerusalem"],1],
+ ["Who was thrown into the lions’ den?",["Joseph","Jonah","Daniel"],2]];
+let n=0, score=0;
+function show(){
+  $("opts").textContent="";
+  if(n===quiz.length){ $("q").textContent="You scored "+score+" of "+n+"."; return; }
+  const [q,o,a]=quiz[n]; $("q").textContent=q;
+  o.forEach((t,i)=>{ const b=document.createElement("button"); b.textContent=t;
+    b.onclick=()=>{ if(i===a)score++; $("res").textContent=i===a?"Correct!":"The answer is "+o[a]+"."; n++; show(); };
+    $("opts").append(b); });
+}
+show();
+
+$("cf").onsubmit = e => {
+  e.preventDefault();
+  const m=$("msg").value.trim(); if(!m) return;
+  let a="Please ask us in the WhatsApp group.";
+  if(/pay|price|buy|momo/i.test(m)) a="Tap Order on WhatsApp and we will tell you the price and how to pay.";
+  else if(/download/i.test(m)) a="After you pay, we send your book on WhatsApp.";
+  else if(/book|author/i.test(m)) a="The Word And You: The Hidden Truth Within, by Daniel Asamoah.";
+  else if(/whatsapp|group/i.test(m)) a="Use the Chat on WhatsApp button above.";
+  add($("log"),"You: "+m); add($("log"),"Assistant: "+a);
+  $("msg").value=""; $("log").scrollTop=$("log").scrollHeight;
+};
+</script>
+</body>
+</html>
